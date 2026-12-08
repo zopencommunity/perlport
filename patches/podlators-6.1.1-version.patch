@@ -1,0 +1,54 @@
+diff --git a/Porting/Maintainers.pl b/Porting/Maintainers.pl
+index 2d428d76e8..b9d5c46fff 100755
+--- a/Porting/Maintainers.pl
++++ b/Porting/Maintainers.pl
+@@ -1001,8 +1001,8 @@ our %Modules = (
+     },
+ 
+     'podlators' => {
+-        'DISTRIBUTION' => 'RRA/podlators-v6.0.2.tar.gz',
+-        'SYNCINFO'     => 'jkeenan on Sun Jul 14 20:06:07 2024',
++        'DISTRIBUTION' => 'RRA/podlators-v6.1.1.tar.gz',
++        'SYNCINFO'     => 'jkeenan on Thu Sep 10 17:59:21 2026',
+         'MAIN_MODULE'  => 'Pod::Man',
+         'FILES'        => q[cpan/podlators pod/perlpodstyle.pod],
+         'EXCLUDED'     => [
+diff --git a/cpan/podlators/docs/docknot.yaml b/cpan/podlators/docs/docknot.yaml
+index 6df3dfe7c2..b77741a5dc 100644
+--- a/cpan/podlators/docs/docknot.yaml
++++ b/cpan/podlators/docs/docknot.yaml
+@@ -15,7 +15,7 @@ format: v1
+ 
+ name: podlators
+ maintainer: Russ Allbery <rra@cpan.org>
+-version: v6.0.2
++version: v6.1.1
+ synopsis: format POD source into various output formats
+ 
+ license:
+diff --git a/cpan/podlators/lib/Pod/Man.pm b/cpan/podlators/lib/Pod/Man.pm
+index bfa2f74b51..5578fb4393 100644
+--- a/cpan/podlators/lib/Pod/Man.pm
++++ b/cpan/podlators/lib/Pod/Man.pm
+@@ -12,7 +12,7 @@
+ # Modules and declarations
+ ##############################################################################
+ 
+-package Pod::Man v6.0.2;
++package Pod::Man v6.1.1;
+ 
+ use 5.012;
+ use parent qw(Pod::Simple);
+diff --git a/cpan/podlators/lib/Pod/ParseLink.pm b/cpan/podlators/lib/Pod/ParseLink.pm
+index 7b0fda34cc..7779590fd9 100644
+--- a/cpan/podlators/lib/Pod/ParseLink.pm
++++ b/cpan/podlators/lib/Pod/ParseLink.pm
+@@ -11,7 +11,7 @@
+ # Modules and declarations
+ ##############################################################################
+ 
+-package Pod::ParseLink v6.0.2;
++package Pod::ParseLink v6.1.1;
+ 
+ use 5.012;
+ use warnings;

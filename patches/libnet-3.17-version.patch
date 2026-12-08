@@ -1,0 +1,365 @@
+diff --git a/cpan/libnet/Makefile.PL b/cpan/libnet/Makefile.PL
+index f4cbf9a9bb..95b518fce8 100644
+--- a/cpan/libnet/Makefile.PL
++++ b/cpan/libnet/Makefile.PL
+@@ -66,7 +66,7 @@ MAIN: {
+         ABSTRACT => 'Collection of network protocol modules',
+         AUTHOR   => 'Graham Barr <gbarr@pobox.com>, Steve Hay <shay@cpan.org>',
+         LICENSE  => 'perl_5',
+-        VERSION  => '3.16',
++        VERSION  => '3.17',
+ 
+         META_MERGE => {
+             'meta-spec' => {
+diff --git a/cpan/libnet/lib/Net/Cmd.pm b/cpan/libnet/lib/Net/Cmd.pm
+index 7f8fdbe094..aa859ecab7 100644
+--- a/cpan/libnet/lib/Net/Cmd.pm
++++ b/cpan/libnet/lib/Net/Cmd.pm
+@@ -26,7 +26,7 @@ BEGIN {
+   }
+ }
+ 
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ our @ISA     = qw(Exporter);
+ our @EXPORT  = qw(CMD_INFO CMD_OK CMD_MORE CMD_REJECT CMD_ERROR CMD_PENDING);
+ 
+@@ -1002,11 +1002,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/Config.pm b/cpan/libnet/lib/Net/Config.pm
+index 4cb61d62fc..78adf1f243 100644
+--- a/cpan/libnet/lib/Net/Config.pm
++++ b/cpan/libnet/lib/Net/Config.pm
+@@ -18,7 +18,7 @@ use Socket qw(inet_aton inet_ntoa);
+ 
+ our @EXPORT  = qw(%NetConfig);
+ our @ISA     = qw(Net::LocalCfg Exporter);
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ our($CONFIGURE, $LIBNET_CFG);
+ 
+@@ -368,11 +368,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/Domain.pm b/cpan/libnet/lib/Net/Domain.pm
+index fc28b5b9ca..9049f0a4e7 100644
+--- a/cpan/libnet/lib/Net/Domain.pm
++++ b/cpan/libnet/lib/Net/Domain.pm
+@@ -19,7 +19,7 @@ use Net::Config;
+ 
+ our @ISA       = qw(Exporter);
+ our @EXPORT_OK = qw(hostname hostdomain hostfqdn domainname);
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ my ($host, $domain, $fqdn) = (undef, undef, undef);
+ 
+@@ -395,11 +395,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/FTP.pm b/cpan/libnet/lib/Net/FTP.pm
+index e60bcbaeb9..3451431660 100644
+--- a/cpan/libnet/lib/Net/FTP.pm
++++ b/cpan/libnet/lib/Net/FTP.pm
+@@ -1,7 +1,7 @@
+ # Net::FTP.pm
+ #
+ # Copyright (C) 1995-2004 Graham Barr.  All rights reserved.
+-# Copyright (C) 2013-2017, 2020, 2022 Steve Hay.  All rights reserved.
++# Copyright (C) 2013-2017, 2020, 2022, 2026 Steve Hay.  All rights reserved.
+ # This module is free software; you can redistribute it and/or modify it under
+ # the same terms as Perl itself, i.e. under the terms of either the GNU General
+ # Public License or the Artistic License, as specified in the F<LICENCE> file.
+@@ -23,7 +23,7 @@ use Net::Config;
+ use Socket;
+ use Time::Local;
+ 
+-our $VERSION = '3.16';
++our $VERSION = '3.17';
+ 
+ our $IOCLASS;
+ my $family_key;
+@@ -2013,7 +2013,7 @@ libnet as of version 1.22_02.
+ 
+ Copyright (C) 1995-2004 Graham Barr.  All rights reserved.
+ 
+-Copyright (C) 2013-2017, 2020, 2022 Steve Hay.  All rights reserved.
++Copyright (C) 2013-2017, 2020, 2022, 2026 Steve Hay.  All rights reserved.
+ 
+ =head1 LICENCE
+ 
+@@ -2023,11 +2023,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/FTP/A.pm b/cpan/libnet/lib/Net/FTP/A.pm
+index b10af0d05a..24e94bda71 100644
+--- a/cpan/libnet/lib/Net/FTP/A.pm
++++ b/cpan/libnet/lib/Net/FTP/A.pm
+@@ -13,7 +13,7 @@ use Carp;
+ use Net::FTP::dataconn;
+ 
+ our @ISA     = qw(Net::FTP::dataconn);
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ our $buf;
+ 
+diff --git a/cpan/libnet/lib/Net/FTP/E.pm b/cpan/libnet/lib/Net/FTP/E.pm
+index 44c0848b4d..f9d28ce613 100644
+--- a/cpan/libnet/lib/Net/FTP/E.pm
++++ b/cpan/libnet/lib/Net/FTP/E.pm
+@@ -8,6 +8,6 @@ use warnings;
+ use Net::FTP::I;
+ 
+ our @ISA = qw(Net::FTP::I);
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ 1;
+diff --git a/cpan/libnet/lib/Net/FTP/I.pm b/cpan/libnet/lib/Net/FTP/I.pm
+index e06cef09cf..53a2e4ea50 100644
+--- a/cpan/libnet/lib/Net/FTP/I.pm
++++ b/cpan/libnet/lib/Net/FTP/I.pm
+@@ -13,7 +13,7 @@ use Carp;
+ use Net::FTP::dataconn;
+ 
+ our @ISA     = qw(Net::FTP::dataconn);
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ our $buf;
+ 
+diff --git a/cpan/libnet/lib/Net/FTP/L.pm b/cpan/libnet/lib/Net/FTP/L.pm
+index d030abd8c3..d1a47870a7 100644
+--- a/cpan/libnet/lib/Net/FTP/L.pm
++++ b/cpan/libnet/lib/Net/FTP/L.pm
+@@ -8,6 +8,6 @@ use warnings;
+ use Net::FTP::I;
+ 
+ our @ISA = qw(Net::FTP::I);
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ 1;
+diff --git a/cpan/libnet/lib/Net/FTP/dataconn.pm b/cpan/libnet/lib/Net/FTP/dataconn.pm
+index 2510670623..c80ee89005 100644
+--- a/cpan/libnet/lib/Net/FTP/dataconn.pm
++++ b/cpan/libnet/lib/Net/FTP/dataconn.pm
+@@ -13,7 +13,7 @@ use Carp;
+ use Errno;
+ use Net::Cmd;
+ 
+-our $VERSION = '3.16';
++our $VERSION = '3.17';
+ 
+ $Net::FTP::IOCLASS or die "please load Net::FTP before Net::FTP::dataconn";
+ our @ISA = $Net::FTP::IOCLASS;
+@@ -224,11 +224,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/NNTP.pm b/cpan/libnet/lib/Net/NNTP.pm
+index 36618f9c2b..d6b08067b5 100644
+--- a/cpan/libnet/lib/Net/NNTP.pm
++++ b/cpan/libnet/lib/Net/NNTP.pm
+@@ -19,7 +19,7 @@ use Net::Cmd;
+ use Net::Config;
+ use Time::Local;
+ 
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ # Code for detecting if we can use SSL
+ my $ssl_class = eval {
+@@ -1308,11 +1308,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/Netrc.pm b/cpan/libnet/lib/Net/Netrc.pm
+index f1e95d85c7..7aed8e74e9 100644
+--- a/cpan/libnet/lib/Net/Netrc.pm
++++ b/cpan/libnet/lib/Net/Netrc.pm
+@@ -16,7 +16,7 @@ use warnings;
+ use Carp;
+ use FileHandle;
+ 
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ our $TESTING;
+ 
+@@ -353,11 +353,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/POP3.pm b/cpan/libnet/lib/Net/POP3.pm
+index 2994833f84..2484cdce45 100644
+--- a/cpan/libnet/lib/Net/POP3.pm
++++ b/cpan/libnet/lib/Net/POP3.pm
+@@ -18,7 +18,7 @@ use IO::Socket;
+ use Net::Cmd;
+ use Net::Config;
+ 
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ # Code for detecting if we can use SSL
+ my $ssl_class = eval {
+@@ -869,11 +869,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/SMTP.pm b/cpan/libnet/lib/Net/SMTP.pm
+index 0701793bb8..9abd20e9a6 100644
+--- a/cpan/libnet/lib/Net/SMTP.pm
++++ b/cpan/libnet/lib/Net/SMTP.pm
+@@ -19,7 +19,7 @@ use Net::Cmd;
+ use Net::Config;
+ use Socket;
+ 
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ # Code for detecting if we can use SSL
+ my $ssl_class = eval {
+@@ -1052,11 +1052,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/cpan/libnet/lib/Net/Time.pm b/cpan/libnet/lib/Net/Time.pm
+index f75a2987d0..b49137ba6f 100644
+--- a/cpan/libnet/lib/Net/Time.pm
++++ b/cpan/libnet/lib/Net/Time.pm
+@@ -22,7 +22,7 @@ use Net::Config;
+ our @ISA       = qw(Exporter);
+ our @EXPORT_OK = qw(inet_time inet_daytime);
+ 
+-our $VERSION = "3.16";
++our $VERSION = "3.17";
+ 
+ our $TIMEOUT = 120;
+ 
+@@ -190,11 +190,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
+ 
+ =head1 VERSION
+ 
+-Version 3.16
++Version 3.17
+ 
+ =head1 DATE
+ 
+-24 Oct 2026
++21 Nov 2026
+ 
+ =head1 HISTORY
+ 
+diff --git a/Porting/Maintainers.pl b/Porting/Maintainers.pl
+index 1b2412b85b..69f788d314 100755
+--- a/Porting/Maintainers.pl
++++ b/Porting/Maintainers.pl
+@@ -741,8 +741,7 @@ our %Modules = (
+     },
+ 
+     'libnet' => {
+-        'DISTRIBUTION' => 'SHAY/libnet-3.16.tar.gz',
+-        'SYNCINFO'     => 'eric on Wed Oct 28 16:25:04 2026',
++        'DISTRIBUTION' => 'SHAY/libnet-3.17.tar.gz',
+         'MAIN_MODULE'  => 'Net::Cmd',
+         'FILES'        => q[cpan/libnet],
+         'EXCLUDED'     => [
